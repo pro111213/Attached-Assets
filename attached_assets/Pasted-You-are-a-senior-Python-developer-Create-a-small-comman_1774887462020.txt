@@ -1,0 +1,43 @@
+You are a senior Python developer.
+
+Create a small command-line project in Python 3 that implements “Duplicate File Finder & Cleaner”.
+
+Requirements:
+- Provide a script named duplicates.py
+- Use argparse with an argument `--path` (required) to specify the folder to scan
+- Also support:
+  - `--delete` (optional flag) to actually delete duplicates
+  - `--dry-run` (optional flag; default should be enabled unless --delete is set)
+  - `--follow-symlinks` (optional flag, default false)
+  - `--min-size` (optional int bytes, default 1) to ignore tiny files
+- Find duplicates by comparing MD5 hashes using hashlib
+- Use only the Python stdlib (os, argparse, hashlib, etc.). No third-party packages.
+- Group duplicate files by hash, and print results in a readable way:
+  - For each hash group with duplicates, show the hash and the list of file paths with sizes.
+- Safety:
+  - By default, DO NOT delete anything (dry-run mode)
+  - If --delete is provided, still prompt the user for confirmation before deleting (y/N).
+  - When deleting, delete only duplicates, never the first file in each duplicate hash group.
+  - Handle permission errors and continue scanning.
+- Performance:
+  - Scan recursively
+  - Skip directories like:
+    - .git, node_modules, __pycache__
+  - Use buffered reading for hashing (e.g., read in chunks like 1MB).
+- Output:
+  - Print a summary at the end: total files scanned, total duplicate groups found, total duplicate files identified, total bytes that would be freed (or freed if actually deleting)
+- Edge cases:
+  - If two files have same size but different hash, treat as not duplicates.
+  - If a file disappears during scanning, handle gracefully.
+  - Use absolute paths in output.
+
+Project files to create:
+- duplicates.py (the main script)
+- README.md explaining how to run examples:
+  - python duplicates.py --path "C:\example"  (dry-run)
+  - python duplicates.py --path "C:\example" --delete
+- .gitignore that ignores __pycache__ and *.pyc
+
+Also include clear function structure and comments.
+
+At the end, output the full contents of duplicates.py, README.md, and .gitignore.
